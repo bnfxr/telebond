@@ -4,8 +4,9 @@ on:
   push:
     branches: ["main"]
   schedule:
-    # Mon-Fri 17:30 UTC (18:30 CET / 19:30 CEST, after European market close)
-    - cron: "30 17 * * 1-5"
+    # Daily 07:19 UTC (08:19 CET / 09:19 CEST) — off-peak slot avoiding
+    # Banca d'Italia's midnight CET timeout window
+    - cron: "19 7 * * *"
   workflow_dispatch:
     inputs:
       full_backfill:
